@@ -528,7 +528,7 @@ module OntologiesHelper
       vocabulary_values = {}
     end
 
-    { properties: properties, vocabulary_values: vocabulary_values }.to_json.html_safe
+    { properties: properties, vocabulary_values: vocabulary_values, raing_definition: t('ontology_details.ontolex.headings.raing_definition') }.to_json.html_safe
   end
 
   # Render all fields of an OntoLex entity automatically

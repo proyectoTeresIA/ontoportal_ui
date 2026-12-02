@@ -59,6 +59,14 @@ var embeddedObjects = [
 var skipFields = ['@type', '@context', 'links', 'submission'];
 
 window.OntolexRenderer = {
+  raingDefinitionLink: function (value, ontology) {
+    if (ontology !== 'DEI_RAING' || typeof value !== 'string' ||
+        !value.startsWith('https://diccionario.raing.es/es/lema/')) return '';
+
+    return '<a data-turbo="false" href="' + this.escapeHtml(value) + '">' +
+      this.escapeHtml(window.ONTOLEX_TRANSLATIONS.raing_definition) + '</a>';
+  },
+
   // Translate a property key - tries to fetch from window.ONTOLEX_TRANSLATIONS.properties first
   translateProperty: function (key) {
     if (
@@ -236,7 +244,7 @@ window.OntolexRenderer = {
 
     // Si es un objeto embebido, expandirlo mostrando todos sus campos
     if (isEmbedded && typeof value === 'object' && value !== null) {
-      return this.renderEmbeddedObject(value, ontAcronym, basePath);
+      return this.renderEmbeddedObject(value, ontAcronym, basePath, fieldName);
     }
 
     if (typeof value === 'object' && value !== null && value['@id']) {
@@ -325,7 +333,7 @@ window.OntolexRenderer = {
   },
 
   // Renderizar un objeto embebido mostrando todos sus campos en una tabla anidada
-  renderEmbeddedObject: function (obj, ontAcronym, basePath) {
+  renderEmbeddedObject: function (obj, ontAcronym, basePath, parentField) {
     var html = '<div class="embedded-object-table">';
     html += '<table class="table table-sm table-striped mb-0">';
     html += '<tbody>';
@@ -359,7 +367,9 @@ window.OntolexRenderer = {
 
       html += '<tr>';
       html += '<th scope="row" style="width: 35%;">' + fieldLabel + '</th>';
-      html += '<td>' + this.renderEmbeddedFieldValue(val, key, ontAcronym, basePath) + '</td>';
+      var link = parentField === 'definition' && (key === 'label' || key === 'value') &&
+        this.raingDefinitionLink(val, ontAcronym);
+      html += '<td>' + (link || this.renderEmbeddedFieldValue(val, key, ontAcronym, basePath)) + '</td>';
       html += '</tr>';
     }
 
@@ -403,7 +413,7 @@ window.OntolexRenderer = {
   renderEmbeddedSingleValue: function (value, fieldName, ontAcronym, entityType, isNestedEmbedded, basePath) {
     // Si es un objeto embebido anidado, expandirlo recursivamente
     if (isNestedEmbedded && typeof value === 'object' && value !== null) {
-      return this.renderEmbeddedObject(value, ontAcronym, basePath);
+      return this.renderEmbeddedObject(value, ontAcronym, basePath, fieldName);
     }
 
     if (typeof value === 'object' && value !== null && value['@id']) {

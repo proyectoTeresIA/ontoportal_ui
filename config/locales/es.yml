@@ -604,6 +604,7 @@ es:
         change_history: Historial de cambios
         agent: "Agente:"
         view_complete: "Ver %{type} completo"
+        raing_definition: Ver definición en la RAING
         view_video: Ver vídeo
         cross_ontology_terms: Enlaces a otras terminologías
       skos_relations:

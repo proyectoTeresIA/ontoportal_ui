@@ -477,7 +477,7 @@
             }
             
             if (defValue) {
-              html += '<div class="alert alert-light mb-2 py-2">' + langBadge + defValue + '</div>';
+              html += '<div class="alert alert-light mb-2 py-2">' + langBadge + (window.OntolexRenderer.raingDefinitionLink(defValue, ontologyAcronym) || window.OntolexRenderer.escapeHtml(String(defValue))) + '</div>';
             }
           });
         }
